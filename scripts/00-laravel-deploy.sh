@@ -1,6 +1,4 @@
-echo "Running composer"
-composer install --no-dev --working-dir=/var/www/html
-
+#!/usr/bin/env bash
 echo "Caching config..."
 php artisan config:cache
 

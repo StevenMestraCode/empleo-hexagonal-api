@@ -1,6 +1,8 @@
 FROM serversideup/php:8.4-fpm-nginx
 
 
+USER root
+
 COPY --chown=www-data:www-data . /var/www/html/
 
 
@@ -14,7 +16,9 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
 RUN cp .env.example .env
 
 
-RUN chmod +x scripts/00-laravel-deploy.sh && \
-    cp scripts/00-laravel-deploy.sh /etc/entrypoint.d/
+RUN cp scripts/00-laravel-deploy.sh /etc/entrypoint.d/ && \
+    chmod 755 /etc/entrypoint.d/00-laravel-deploy.sh
+
+USER www-data
 
 EXPOSE 8080
